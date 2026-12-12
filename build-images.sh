@@ -16,20 +16,20 @@ repobase="${REPOBASE:-ghcr.io/geniusdynamics}"
 reponame="keycloak"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 # Upstream Keycloak image, see https://github.com/keycloak/keycloak/releases
 # renovate: datasource=docker depName=quay.io/keycloak/keycloak
 keycloak_image="quay.io/keycloak/keycloak:26.8.2"
 # PostgreSQL stores all the Keycloak data
 # renovate: datasource=docker depName=docker.io/postgres
-postgres_image="docker.io/postgres:18.7-alpine3.24"
+postgres_image="docker.io/postgres:18.7-alpine3.25"
 # Create a new empty container image
 container=$(buildah from scratch)
 
 # Reuse existing nodebuilder-keycloak container, to speed up builds
 if ! buildah containers --format "{{.ContainerName}}" | grep -q nodebuilder-keycloak; then
     echo "Pulling NodeJS runtime..."
-    buildah from --name nodebuilder-keycloak -v "${PWD}:/usr/src:Z" docker.io/library/node:26.13.0-slim
+    buildah from --name nodebuilder-keycloak -v "${PWD}:/usr/src:Z" docker.io/library/node:26.15.0-slim
     buildah run nodebuilder-keycloak sh -c "npm install -g corepack@${corepack_version} && corepack enable"
 fi
 

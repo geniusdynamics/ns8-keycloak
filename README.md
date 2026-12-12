@@ -36,7 +36,7 @@ EOF
 
 | Image | Version |
 |---|---|
-| `docker.io/postgres` | `18.7-alpine3.24` |
+| `docker.io/postgres` | `18.7-alpine3.25` |
 | `quay.io/keycloak/keycloak` | `26.8.2` |
 
 Requires NS8 core `3.20.1` or newer.
